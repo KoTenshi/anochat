@@ -1,6 +1,6 @@
 package com.example.anochat.integration;
 
-import com.example.anochat.DTO.CreateOrLoginUserRequest;
+import com.example.anochat.DTO.requests.CreateOrLoginUserRequest;
 import com.example.anochat.user.UserService;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.test.context.TestConfiguration;

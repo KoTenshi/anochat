@@ -1,6 +1,6 @@
 package com.example.anochat.integration;
 
-import com.example.anochat.DTO.UserResponse;
+import com.example.anochat.DTO.responses.UserResponse;
 import org.junit.jupiter.api.Test;
 
 import static com.example.anochat.integration.PostgresTestConfiguration.ADA;

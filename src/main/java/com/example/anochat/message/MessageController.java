@@ -1,8 +1,7 @@
 package com.example.anochat.message;
 
-import com.example.anochat.DTO.CreateMessageRequest;
+import com.example.anochat.DTO.requests.CreateMessageRequest;
 import com.example.anochat.user.UserRepository;
-import com.example.anochat.user.UserService;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;

@@ -1,8 +1,8 @@
 package com.example.anochat.integration;
 
-import com.example.anochat.DTO.CreateMessageRequest;
-import com.example.anochat.DTO.CreateOrLoginUserRequest;
-import com.example.anochat.DTO.UserResponse;
+import com.example.anochat.DTO.requests.CreateMessageRequest;
+import com.example.anochat.DTO.requests.CreateOrLoginUserRequest;
+import com.example.anochat.DTO.responses.UserResponse;
 import com.example.anochat.user.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

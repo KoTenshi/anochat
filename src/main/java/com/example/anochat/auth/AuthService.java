@@ -1,6 +1,6 @@
 package com.example.anochat.auth;
 
-import com.example.anochat.DTO.UserResponse;
+import com.example.anochat.DTO.responses.UserResponse;
 import com.example.anochat.user.User;
 import com.example.anochat.user.UserRepository;
 import org.springframework.security.core.userdetails.UserDetails;

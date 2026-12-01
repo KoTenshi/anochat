@@ -1,7 +1,7 @@
 package com.example.anochat.integration;
 
-import com.example.anochat.DTO.CreateOrLoginUserRequest;
-import com.example.anochat.DTO.UserResponse;
+import com.example.anochat.DTO.requests.CreateOrLoginUserRequest;
+import com.example.anochat.DTO.responses.UserResponse;
 import org.junit.jupiter.api.AfterEach;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;

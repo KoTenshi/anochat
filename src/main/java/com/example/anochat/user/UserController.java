@@ -1,18 +1,29 @@
 package com.example.anochat.user;
 
-import com.example.anochat.DTO.CreateOrLoginUserRequest;
-import com.example.anochat.DTO.UserResponse;
+import com.example.anochat.DTO.requests.CreateOrLoginUserRequest;
+import com.example.anochat.DTO.responses.FriendCodeResponse;
+import com.example.anochat.DTO.responses.UserResponse;
 import org.springframework.web.bind.annotation.*;
+
+import java.security.Principal;
 import java.util.*;
 
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/api/user")
 public class UserController {
 
     private final UserService userService;
+    private final UserRepository userRepository;
 
-    public UserController(UserService userService){
+    public UserController(UserService userService, UserRepository userRepository){
         this.userService = userService;
+        this.userRepository = userRepository;
+    }
+
+    @GetMapping ("/friendCode")
+    public FriendCodeResponse createFriendCode(Principal principal){
+        var requestingUser = userRepository.findByUsername(principal.getName()).orElseThrow();
+        return userService.createFriendCode(requestingUser);
     }
 
     @PostMapping

@@ -14,7 +14,7 @@ public class Message {
     private UUID id;
 
     private String text;
-    private Instant crearedAt;
+    private Instant createdAt;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "sender_id", nullable = false, updatable = false)

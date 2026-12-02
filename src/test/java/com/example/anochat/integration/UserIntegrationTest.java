@@ -17,10 +17,10 @@ class UserIntegrationTest extends IntegrationTestSupport {
 
         assertThat(created.id()).isNotNull();
         assertThat(created.username()).isEqualTo(credentials.username());
-        session.get().uri("/api/users/{id}", created.id()).exchange().expectStatus().isUnauthorized();
+        session.get().uri("/api/user/{id}", created.id()).exchange().expectStatus().isUnauthorized();
 
         login(session, ADA);
-        session.get().uri("/api/users/{id}", created.id()).exchange()
+        session.get().uri("/api/user/{id}", created.id()).exchange()
                 .expectStatus().isOk()
                 .expectBody(UserResponse.class).isEqualTo(created);
     }

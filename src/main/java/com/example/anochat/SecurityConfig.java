@@ -52,7 +52,7 @@ public class SecurityConfig {
                                             CsrfTokenRepository csrfTokens) throws Exception {
         http.authorizeHttpRequests(rules -> rules
                 .requestMatchers(HttpMethod.GET, "/api/auth/csrf").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/users").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/login", "/api/user").permitAll()
                 .anyRequest().authenticated());
 
         http.securityContext(config -> config.securityContextRepository(sessions));

@@ -3,9 +3,7 @@ package com.example.anochat.user.friendcode;
 
 import com.example.anochat.user.User;
 import jakarta.persistence.*;
-
 import java.time.Instant;
-import java.util.UUID;
 
 @Entity
 @Table(name = "friend_code")
@@ -14,7 +12,7 @@ public class FriendCode {
     @Id
     private String code;
 
-    @OneToOne (fetch = FetchType.LAZY, optional = false,)
+    @OneToOne (fetch = FetchType.LAZY, optional = false)
     @JoinColumn (name = "user_id", nullable = false)
     private User user;
 

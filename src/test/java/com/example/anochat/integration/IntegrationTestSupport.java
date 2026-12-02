@@ -63,7 +63,7 @@ abstract class IntegrationTestSupport {
     }
 
     static UserResponse register(RestTestClient session, CreateOrLoginUserRequest credentials) {
-        return okBody(post(session, "/api/users", credentials), UserResponse.class);
+        return okBody(post(session, "/api/user", credentials), UserResponse.class);
     }
 
     static <T> T okBody(RestTestClient.ResponseSpec response, Class<T> type) {

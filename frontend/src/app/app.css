@@ -64,8 +64,13 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+button:enabled:hover {
   background: #0e4540;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
 input:focus-visible,

@@ -4,6 +4,7 @@ import com.example.anochat.DTO.requests.CreateOrLoginUserRequest;
 import com.example.anochat.DTO.responses.FriendCodeResponse;
 import com.example.anochat.DTO.responses.UserResponse;
 import com.example.anochat.Generation.StringGeneration;
+import com.example.anochat.user.exceptions.UsernameAlreadyExistsException;
 import com.example.anochat.user.friendcode.FriendCode;
 import com.example.anochat.user.friendcode.FriendCodeRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -27,6 +28,9 @@ public class UserService {
     }
 
     public UserResponse createUser(CreateOrLoginUserRequest request){
+        if (userRepository.findByUsername(request.username()).isPresent()){
+            throw new UsernameAlreadyExistsException();
+        }
         User newUser = new User (request.username(), passwordEncoder.encode(request.password()));
         User savedUser = userRepository.save(newUser);
         return new UserResponse(savedUser.getId(), savedUser.getUsername());

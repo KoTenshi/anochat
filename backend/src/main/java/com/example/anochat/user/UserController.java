@@ -3,6 +3,11 @@ package com.example.anochat.user;
 import com.example.anochat.DTO.requests.CreateOrLoginUserRequest;
 import com.example.anochat.DTO.responses.FriendCodeResponse;
 import com.example.anochat.DTO.responses.UserResponse;
+import com.example.anochat.chat.ChatController;
+import com.example.anochat.chat.exceptions.InvalidFriendCodeException;
+import com.example.anochat.user.exceptions.UsernameAlreadyExistsException;
+import org.springframework.http.ResponseEntity;
+import com.example.anochat.chat.ChatController.ErrorResponse;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
@@ -18,6 +23,12 @@ public class UserController {
     public UserController(UserService userService, UserRepository userRepository){
         this.userService = userService;
         this.userRepository = userRepository;
+    }
+
+    @ExceptionHandler(UsernameAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> handleUsernameAlreadyExists(){
+        return ResponseEntity.badRequest()
+                .body(new ErrorResponse("There is already an account with the provided Username, please chose another name!"));
     }
 
     @GetMapping ("/friendCode")

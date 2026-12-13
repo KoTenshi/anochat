@@ -30,7 +30,8 @@ class AuthIntegrationTest extends IntegrationTestSupport {
     void logsInAnExistingUser() {
         var existing = users.findByUsername(ADA.username()).orElseThrow();
 
-        assertThat(login(newSession(), ADA)).isEqualTo(new UserResponse(existing.getId(), ADA.username()));
+        assertThat(login(newSession(), ADA).userResponse())
+                .isEqualTo(new UserResponse(existing.getId(), ADA.username()));
     }
 
     // A user registered through the API can log in from a fresh session and read protected messages.
@@ -42,7 +43,7 @@ class AuthIntegrationTest extends IntegrationTestSupport {
         assertThat(registered.username()).isEqualTo(credentials.username());
 
         var session = newSession();
-        assertThat(login(session, credentials)).isEqualTo(registered);
+        assertThat(login(session, credentials).userResponse()).isEqualTo(registered);
         session.get().uri("/api/messages").exchange().expectStatus().isOk();
     }
 

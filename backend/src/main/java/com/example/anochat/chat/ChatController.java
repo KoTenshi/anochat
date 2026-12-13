@@ -2,6 +2,7 @@ package com.example.anochat.chat;
 
 
 import com.example.anochat.DTO.requests.CreateChatRequest;
+import com.example.anochat.DTO.responses.ChatPreviewResponse;
 import com.example.anochat.DTO.responses.CreateChatResponse;
 import com.example.anochat.chat.exceptions.DirectChatAlreadyExistsException;
 import com.example.anochat.chat.exceptions.InvalidFriendCodeException;
@@ -10,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.security.Principal;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/chat")
@@ -42,6 +44,12 @@ public class ChatController {
     public CreateChatResponse createDirectChat (@RequestBody CreateChatRequest createChatRequest, Principal principal){
         var requestingUser = userRepository.findByUsername(principal.getName()).orElseThrow();
         return chatService.createDirectChat(requestingUser, createChatRequest.friendCode());
+    }
+
+    @GetMapping
+    public List<ChatPreviewResponse> getPreviewOfAllChats (Principal principal) {
+        var requestingUser = userRepository.findByUsername(principal.getName()).orElseThrow();
+        return chatService.getPreviewOfAllChats(requestingUser);
     }
 
 }

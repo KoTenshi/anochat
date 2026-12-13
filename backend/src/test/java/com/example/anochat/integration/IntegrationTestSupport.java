@@ -58,8 +58,8 @@ abstract class IntegrationTestSupport {
         return new CreateOrLoginUserRequest("user-" + UUID.randomUUID(), "registration-test-password");
     }
 
-    static UserResponse login(RestTestClient session, CreateOrLoginUserRequest credentials) {
-        return okBody(post(session, "/api/auth/login", credentials), UserResponse.class);
+    static LoginResult login(RestTestClient session, CreateOrLoginUserRequest credentials) {
+        return okBody(post(session, "/api/auth/login", credentials), LoginResult.class);
     }
 
     static UserResponse register(RestTestClient session, CreateOrLoginUserRequest credentials) {
@@ -73,4 +73,6 @@ abstract class IntegrationTestSupport {
     }
 
     record CsrfToken(String headerName, String token) {}
+
+    record LoginResult(UserResponse userResponse, CsrfToken csrf) {}
 }

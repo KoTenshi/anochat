@@ -76,7 +76,10 @@ describe('App', () => {
     const login = http.expectOne({ method: 'POST', url: '/api/auth/login' });
     expect(login.request.headers.get('X-Test-Csrf')).toBe('test-csrf-token');
     expect(login.request.body).toEqual({ username: 'testuser', password: 'testpassword' });
-    login.flush({ id: 'test-id', username: 'testuser' });
+    login.flush({
+      userResponse: { id: 'test-id', username: 'testuser' },
+      csrf: { headerName: 'X-Test-Csrf', token: 'rotated-csrf-token' },
+    });
 
     await expect
       .poll(() => page.querySelector('[role="status"]')?.textContent)

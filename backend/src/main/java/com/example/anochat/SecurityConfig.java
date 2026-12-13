@@ -27,7 +27,7 @@ public class SecurityConfig {
     }
 
     /* Authentication Manager gets a UserDetailsService object which is the Interface that AuthService.java
-       implements. Therefore it knows to look check within the UserRepository */
+       implements. Spring provides it with the AuthService and the user lookup is performed as intended  */
     @Bean
     AuthenticationManager authenticationManager(UserDetailsService users,
                                                 PasswordEncoder encoder) {

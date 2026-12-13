@@ -7,29 +7,41 @@ export interface LoginCredentials {
   password: string;
 }
 
+interface UserResponse {
+  id: string,
+  username: string
+}
+
 interface CsrfToken {
   headerName: string;
   token: string;
 }
 
-interface AuthenticatedUser {
-  id: string;
-  username: string;
+interface LoginResponse {
+  userResponse: UserResponse;
+  csrfToken: CsrfToken;
 }
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
+
+  private csrfToken: CsrfToken | undefined;
+
   private readonly http = inject(HttpClient);
 
-  async login(credentials: LoginCredentials): Promise<AuthenticatedUser> {
-    const csrf = await firstValueFrom(this.http.get<CsrfToken>('/api/auth/csrf'));
+  async login(credentials: LoginCredentials): Promise<UserResponse> {
+    const temporaryCSRF = await firstValueFrom(this.http.get<CsrfToken>('/api/auth/csrf'));
 
-    return firstValueFrom(
-      this.http.post<AuthenticatedUser>('/api/auth/login', credentials, {
-        headers: { [csrf.headerName]: csrf.token },
-      }),
+    const result = await firstValueFrom(
+      this.http.post<LoginResponse>('/api/auth/login', credentials, {
+        headers: { [temporaryCSRF.headerName]: temporaryCSRF.token }
+      })
     );
+
+    this.csrfToken = result.csrfToken; //saves the token corresponding to the authenticated session
+    return result.userResponse;
   }
+
 
 
 

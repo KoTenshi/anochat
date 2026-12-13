@@ -1,6 +1,8 @@
 package com.example.anochat.auth;
 
 import com.example.anochat.DTO.requests.CreateOrLoginUserRequest;
+import com.example.anochat.DTO.responses.CsrfResponse;
+import com.example.anochat.DTO.responses.LoginResponse;
 import com.example.anochat.DTO.responses.UserResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -15,6 +17,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.security.web.csrf.CsrfTokenRepository;
+import org.springframework.security.web.csrf.XorCsrfTokenRequestAttributeHandler;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -34,7 +37,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<UserResponse> login (@RequestBody CreateOrLoginUserRequest body, HttpServletRequest request, HttpServletResponse response) {
+    public ResponseEntity<LoginResponse> login (@RequestBody CreateOrLoginUserRequest body, HttpServletRequest request, HttpServletResponse response) {
         Authentication authentication;
         try {
             authentication = authenticationManager.authenticate(UsernamePasswordAuthenticationToken.unauthenticated(body.username(), body.password()));
@@ -46,19 +49,31 @@ public class AuthController {
         if (request.getSession(false) != null) {
             request.changeSessionId();
         }
-        csrfTokenRepository.saveToken(null, request, response); //invalidates the current CSRF-Token
+
+        //generates a new CSRF-Token and invalidates the old one at the same time
+        CsrfToken newToken = csrfTokenRepository.generateToken(request);
+        csrfTokenRepository.saveToken(newToken, request, response);
 
         SecurityContext context = SecurityContextHolder.createEmptyContext();
         context.setAuthentication(authentication);
         SecurityContextHolder.setContext(context);
         securityContextRepository.saveContext(context, request, response);
 
-        return ResponseEntity.ok(authService.getUserResponse(authentication.getName()));
+        //handler.handle updates the CSRF-Token within the request object
+        var handler = new XorCsrfTokenRequestAttributeHandler();
+        handler.handle(request, response, () -> newToken);
+        CsrfToken responseToken = (CsrfToken) request.getAttribute(CsrfToken.class.getName());
+
+
+        return ResponseEntity.ok(new LoginResponse(
+                authService.getUserResponse(authentication.getName()),
+                new CsrfResponse(responseToken.getHeaderName(), responseToken.getToken())
+                ));
     }
 
     @GetMapping("/csrf")
-    public CsrfToken csrf(CsrfToken token) {
-        return token;
+    public CsrfResponse csrf(CsrfToken token) {
+        return new CsrfResponse (token.getHeaderName(), token.getToken());
     }
 
 }

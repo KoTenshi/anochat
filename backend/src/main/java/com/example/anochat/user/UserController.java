@@ -37,7 +37,7 @@ public class UserController {
         return userService.createFriendCode(requestingUser);
     }
 
-    @PostMapping
+    @PostMapping("/createUser")
     public UserResponse createUser(@RequestBody CreateOrLoginUserRequest request){
         return userService.createUser(request);
     }

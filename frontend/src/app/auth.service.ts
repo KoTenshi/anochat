@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-export interface LoginCredentials {
+export interface LoginOrSignupCredentials {
   username: string;
   password: string;
 }
@@ -29,7 +29,7 @@ export class AuthService {
 
   private readonly http = inject(HttpClient);
 
-  async login(credentials: LoginCredentials): Promise<UserResponse> {
+  async login(credentials: LoginOrSignupCredentials): Promise<UserResponse> {
     const temporaryCSRF = await firstValueFrom(this.http.get<CsrfToken>('/api/auth/csrf'));
 
     const result = await firstValueFrom(
@@ -40,6 +40,18 @@ export class AuthService {
 
     this.csrfToken = result.csrfToken; //saves the token corresponding to the authenticated session
     return result.userResponse;
+  }
+
+  async signup(credentials: LoginOrSignupCredentials): Promise<UserResponse> {
+    const temporaryCSRF = await firstValueFrom(this.http.get<CsrfToken>('/api/auth/csrf'));
+
+    const result = await firstValueFrom(
+      this.http.post<UserResponse>('/api/user/createUser', credentials, {
+          headers: { [temporaryCSRF.headerName]: temporaryCSRF.token }
+        })
+    );
+
+    return result;
   }
 
 

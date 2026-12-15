@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { AuthService, type LoginCredentials } from '../auth.service';
+import { AuthService, type LoginOrSignupCredentials } from '../auth.service';
 
 @Component({
   selector: 'app-login',
@@ -12,7 +12,7 @@ import { AuthService, type LoginCredentials } from '../auth.service';
 export class Login {
   private readonly auth = inject(AuthService);
 
-  protected readonly credentials: LoginCredentials = { username: '', password: '' };
+  protected readonly credentials: LoginOrSignupCredentials = { username: '', password: '' };
   protected readonly feedback = signal('');
   protected readonly isSubmitting = signal(false);
 

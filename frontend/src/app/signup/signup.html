@@ -1,0 +1,35 @@
+<main class="signup-card">
+  <h1>Bei Anochat registrieren</h1>
+
+  <form #signupForm="ngForm" (ngSubmit)="submitSignup(signupForm)" (input)="feedback.set('')">
+    <div class="field">
+      <label for="username">Benutzername</label>
+      <input
+        id="username"
+        name="username"
+        autocomplete="username"
+        required
+        [(ngModel)]="credentials.username"
+        [readOnly]="isSubmitting()"
+        />
+    </div>
+
+    <div class="field">
+      <label for="password">Passwort</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        required
+        [(ngModel)]="credentials.password"
+        [readOnly]="isSubmitting()"
+      />
+    </div>
+
+    <button type="submit" [disabled]="isSubmitting()">Registrieren</button>
+  </form>
+
+  <p class="feedback" role="status">{{ feedback() }}</p>
+
+</main>

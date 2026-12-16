@@ -1,0 +1,17 @@
+.chat-container {
+  display: flex;
+  height: 100dvh;
+}
+
+app-sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  border-right: 1px solid #ddd;
+}
+
+app-chat-window {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+}

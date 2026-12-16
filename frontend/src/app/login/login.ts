@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AuthService, type LoginOrSignupCredentials } from '../auth.service';
 
 @Component({
@@ -10,6 +11,7 @@ import { AuthService, type LoginOrSignupCredentials } from '../auth.service';
   styleUrl: './login.css',
 })
 export class Login {
+  private readonly router = inject(Router);
   private readonly auth = inject(AuthService);
 
   protected readonly credentials: LoginOrSignupCredentials = { username: '', password: '' };
@@ -31,6 +33,7 @@ export class Login {
 
     try {
       const user = await this.auth.login({ ...this.credentials });
+      await this.router.navigate(['/chats']);
       form.resetForm({ username: user.username, password: '' });
       this.feedback.set(`Angemeldet als ${user.username}.`);
     } catch (error) {

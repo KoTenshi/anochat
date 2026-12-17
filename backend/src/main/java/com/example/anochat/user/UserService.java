@@ -7,10 +7,12 @@ import com.example.anochat.Generation.StringGeneration;
 import com.example.anochat.user.exceptions.UsernameAlreadyExistsException;
 import com.example.anochat.user.friendcode.FriendCode;
 import com.example.anochat.user.friendcode.FriendCodeRepository;
+import jakarta.transaction.Transactional;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
 
@@ -36,22 +38,40 @@ public class UserService {
         return new UserResponse(savedUser.getId(), savedUser.getUsername());
     }
 
-    public FriendCodeResponse createFriendCode (User requestingUser) {
-        //delete a possibly existing FriendCode
-        friendCodeRepository.deleteByUser_Id(requestingUser.getId());
-        String friendCode = StringGeneration.uppercaseLetterString(6);
+    public FriendCodeResponse getFriendCode (User requestingUser) {
+        var result = friendCodeRepository.findByUser_IdAndExpiresAtAfter(requestingUser.getId(), Instant.now());
 
-        //make sure there are no duplicate codes
-        while (friendCodeRepository.existsById(friendCode)) {
+        if (result.isPresent()){
+            FriendCode friendCode = result.get();
+            return new FriendCodeResponse(friendCode.getCode(), friendCode.getExpiresAt(), true);
+        } else {
+            return new FriendCodeResponse(null, null, false);
+        }
+    }
+
+    public FriendCodeResponse deleteFriendCode (User requestingUser) {
+        friendCodeRepository.deleteByUser_Id(requestingUser.getId());
+        return new FriendCodeResponse(null, null, false);
+    }
+
+    @Transactional
+    public FriendCodeResponse createFriendCode(User requestingUser) {
+        // Check for collisions while the previous code is still reserved.
+        String friendCode;
+        do {
             friendCode = StringGeneration.uppercaseLetterString(6);
+        } while (friendCodeRepository.existsById(friendCode));
+
+        if (friendCodeRepository.deleteByUser_Id(requestingUser.getId()) > 0) {
+            // Delete before inserting to respect the unique user_id constraint.
+            friendCodeRepository.flush();
         }
 
-        //create and save the final FriendCode
-        Instant instant = Instant.now();
-        FriendCode friendCodeObject = new FriendCode(friendCode, requestingUser, instant);
+        Instant expiresAt = Instant.now().plus(15, ChronoUnit.MINUTES);
+        FriendCode friendCodeObject = new FriendCode(friendCode, requestingUser, expiresAt);
         friendCodeRepository.save(friendCodeObject);
 
-        return new FriendCodeResponse (friendCode, instant);
+        return new FriendCodeResponse(friendCode, expiresAt, true);
     }
 
     public User getUserById (UUID id){

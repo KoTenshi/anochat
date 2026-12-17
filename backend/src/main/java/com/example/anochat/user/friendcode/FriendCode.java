@@ -31,4 +31,12 @@ public class FriendCode {
         return user;
     }
 
+    public String getCode (){
+        return code;
+    }
+
+    public Instant getExpiresAt(){
+        return expiresAt;
+    }
+
 }

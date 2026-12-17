@@ -12,6 +12,7 @@ import com.example.anochat.user.friendcode.FriendCodeRepository;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,9 +36,8 @@ public class ChatService {
     }
 
     public CreateChatResponse createDirectChat(User requestingUser, String friendCode) {
-        //Throws Exception in case that there is no corresponding entry to the provided code
         var friendCodeObject = friendCodeRepository
-                .findById(friendCode)
+                .findByCodeAndExpiresAtAfter(friendCode, Instant.now())
                 .orElseThrow(InvalidFriendCodeException::new);
 
         var otherUser = friendCodeObject.getUser();

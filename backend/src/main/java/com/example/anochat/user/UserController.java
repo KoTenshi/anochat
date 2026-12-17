@@ -3,8 +3,6 @@ package com.example.anochat.user;
 import com.example.anochat.DTO.requests.CreateOrLoginUserRequest;
 import com.example.anochat.DTO.responses.FriendCodeResponse;
 import com.example.anochat.DTO.responses.UserResponse;
-import com.example.anochat.chat.ChatController;
-import com.example.anochat.chat.exceptions.InvalidFriendCodeException;
 import com.example.anochat.user.exceptions.UsernameAlreadyExistsException;
 import org.springframework.http.ResponseEntity;
 import com.example.anochat.chat.ChatController.ErrorResponse;
@@ -31,7 +29,19 @@ public class UserController {
                 .body(new ErrorResponse("There is already an account with the provided Username, please chose another name!"));
     }
 
-    @GetMapping ("/friendCode")
+    @GetMapping("/friendCode")
+    public FriendCodeResponse getFriendCode (Principal principal) {
+        var requestingUser = userRepository.findByUsername(principal.getName()).orElseThrow();
+        return userService.getFriendCode(requestingUser);
+    }
+
+    @DeleteMapping("/friendCode")
+    public FriendCodeResponse deleteFriendCode (Principal principal) {
+        var requestingUser = userRepository.findByUsername(principal.getName()).orElseThrow();
+        return userService.deleteFriendCode(requestingUser);
+    }
+
+    @PostMapping ("/friendCode")
     public FriendCodeResponse createFriendCode(Principal principal){
         var requestingUser = userRepository.findByUsername(principal.getName()).orElseThrow();
         return userService.createFriendCode(requestingUser);

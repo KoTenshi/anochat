@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import {Login} from './login/login'
 import {Signup} from './signup/signup'
 import { Chats } from './chats/chats';
+import { CreateChat } from './create-chat/create-chat';
 
 export const routes: Routes = [
   {
@@ -20,5 +21,9 @@ export const routes: Routes = [
   {
     path: 'chats',
     component: Chats
+  },
+  {
+    path: 'create-chat',
+    component: CreateChat
   }
 ];

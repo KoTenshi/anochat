@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
-import { AuthService, type LoginOrSignupCredentials} from '../auth.service';
+import { AuthService, type LoginOrSignupCredentials } from '../auth-service';
 import { HttpErrorResponse } from '@angular/common/http';
 
 

@@ -2,8 +2,6 @@ package com.example.anochat.user.friendcode;
 
 import jakarta.transaction.Transactional;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
 
 import java.time.Instant;
 import java.util.Optional;
@@ -15,5 +13,12 @@ public interface FriendCodeRepository extends JpaRepository<FriendCode, String> 
 
     @Transactional
     long deleteByExpiresAtLessThanEqual(Instant now);
+
+    Optional<FriendCode> findByUser_IdAndExpiresAtAfter(
+            UUID userId,
+            Instant now
+    );
+
+    Optional<FriendCode> findByCodeAndExpiresAtAfter(String code, Instant now);
 
 }

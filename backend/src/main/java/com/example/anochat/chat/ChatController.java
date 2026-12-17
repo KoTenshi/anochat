@@ -46,7 +46,7 @@ public class ChatController {
         return chatService.createDirectChat(requestingUser, createChatRequest.friendCode());
     }
 
-    @GetMapping
+    @GetMapping("/getPreview")
     public List<ChatPreviewResponse> getPreviewOfAllChats (Principal principal) {
         var requestingUser = userRepository.findByUsername(principal.getName()).orElseThrow();
         return chatService.getPreviewOfAllChats(requestingUser);
